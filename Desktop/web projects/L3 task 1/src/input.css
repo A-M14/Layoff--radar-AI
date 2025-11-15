@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles */
+@layer components {
+    .glass-card {
+        @apply bg-white/5 backdrop-blur-md border border-white/10;
+    }
+    
+    .btn-primary {
+        @apply bg-gradient-to-r from-primary to-cyan-400 text-white px-6 py-2 rounded-full font-medium transition-all duration-300 hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-0.5;
+    }
+    
+    .feature-card {
+        @apply glass-card p-8 rounded-2xl transition-all duration-300 border border-transparent hover:border-primary hover:-translate-y-1;
+    }
+}
