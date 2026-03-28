@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-secondary-200;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-white via-secondary-50 to-primary-50 text-secondary-900 antialiased;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-secondary-100;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-secondary-300 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-secondary-400;
+  }
+}
+
+@layer components {
+  .kpi-card {
+    @apply bg-white/80 backdrop-blur-sm border border-secondary-200 rounded-2xl p-6 shadow-card transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1 hover:scale-[1.02] relative overflow-hidden;
+  }
+  
+  .kpi-card::before {
+    @apply absolute inset-0 bg-gradient-to-br from-primary-500/5 to-transparent opacity-0 transition-opacity duration-300;
+    content: '';
+  }
+  
+  .kpi-card:hover::before {
+    @apply opacity-100;
+  }
+  
+  .content-card {
+    @apply bg-white/90 backdrop-blur-sm border border-secondary-200 rounded-2xl p-6 shadow-card transition-all duration-300 hover:shadow-card-hover;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 hover:from-primary-600 hover:to-primary-700 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary-500/25 active:scale-95 relative overflow-hidden;
+  }
+  
+  .btn-primary::before {
+    @apply absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 transition-opacity duration-300;
+    content: '';
+  }
+  
+  .btn-primary:hover::before {
+    @apply opacity-100;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary-100 text-secondary-700 font-semibold py-3 px-6 rounded-xl transition-all duration-300 hover:bg-secondary-200 hover:-translate-y-0.5 active:scale-95;
+  }
+  
+  .risk-low {
+    @apply bg-gradient-to-r from-success-50 to-success-100 border-l-4 border-success-500 shadow-glow;
+  }
+  
+  .risk-medium {
+    @apply bg-gradient-to-r from-warning-50 to-warning-100 border-l-4 border-warning-500;
+  }
+  
+  .risk-high {
+    @apply bg-gradient-to-r from-danger-50 to-danger-100 border-l-4 border-danger-500;
+  }
+  
+  .risk-critical {
+    @apply bg-gradient-to-r from-critical-50 to-critical-100 border-l-4 border-critical-500 shadow-glow-lg;
+  }
+  
+  .ai-summary {
+    @apply bg-gradient-to-br from-primary-50 via-accent-50 to-secondary-50 border border-primary-300 rounded-2xl p-6 relative backdrop-blur-sm;
+  }
+  
+  .ai-summary::before {
+    @apply absolute inset-0 bg-gradient-to-br from-primary-500/10 to-accent-500/10 rounded-2xl;
+    content: '';
+    z-index: -1;
+  }
+  
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 hover:bg-secondary-100 cursor-pointer relative overflow-hidden;
+  }
+  
+  .sidebar-item::before {
+    @apply absolute inset-0 bg-gradient-to-r from-primary-500/0 to-primary-500/10 opacity-0 transition-opacity duration-300;
+    content: '';
+  }
+  
+  .sidebar-item:hover::before {
+    @apply opacity-100;
+  }
+  
+  .sidebar-item.active {
+    @apply bg-gradient-to-r from-primary-100 to-primary-200 text-primary-700 font-semibold shadow-inner;
+  }
+  
+  .factor-bar {
+    @apply h-3 bg-secondary-200 rounded-full overflow-hidden shadow-inner;
+  }
+  
+  .factor-bar-fill {
+    @apply h-full bg-gradient-to-r from-primary-500 to-accent-500 rounded-full transition-all duration-500 ease-out relative overflow-hidden;
+  }
+  
+  .factor-bar-fill::after {
+    @apply absolute inset-0 bg-gradient-to-r from-white/30 to-transparent animate-gradient;
+    content: '';
+    background-size: 300% 100%;
+  }
+  
+  .glass-morphism {
+    @apply bg-white/60 backdrop-blur-md border border-white/20 shadow-lg;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent;
+  }
+  
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-xl;
+  }
+  
+  .pulse-animation {
+    @apply animate-pulse-glow;
+  }
+  
+  .float-animation {
+    @apply animate-float;
+  }
+  
+  .kpi-label {
+    @apply text-sm font-medium text-secondary-600 uppercase tracking-wider mb-2;
+  }
+  
+  .kpi-value {
+    @apply text-3xl font-bold gradient-text;
+  }
+}
